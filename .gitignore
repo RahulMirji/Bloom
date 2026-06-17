@@ -1,0 +1,6 @@
+# macOS
+.DS_Store
+
+# Flutter/Dart build artifacts (also covered by app/.gitignore)
+app/build/
+app/.dart_tool/

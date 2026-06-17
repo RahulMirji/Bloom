@@ -1,0 +1,800 @@
+import React, { useState, useEffect } from 'react';
+
+// ── icons ──────────────────────────────────────────────────────────────────
+const ChevronLeft = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="15 18 9 12 15 6"/>
+  </svg>
+);
+const ChevronRight = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="9 18 15 12 9 6"/>
+  </svg>
+);
+const Sparkles = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/>
+  </svg>
+);
+const Shield = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    <polyline points="9 12 11 14 15 10"/>
+  </svg>
+);
+const Brain = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.46 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/>
+    <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.46 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/>
+  </svg>
+);
+const Moon = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+  </svg>
+);
+const Heart = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+  </svg>
+);
+const Settings = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="3"/>
+    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+  </svg>
+);
+const Home = ({ size = 20 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+    <polyline points="9 22 9 12 15 12 15 22"/>
+  </svg>
+);
+const RotateCcw = ({ size = 14 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="1 4 1 10 7 10"/>
+    <path d="M3.51 15a9 9 0 1 0 .49-3.03"/>
+  </svg>
+);
+const ArrowUpRight = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+  </svg>
+);
+const MenuLines = () => (
+  <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
+    <line x1="0" y1="1" x2="18" y2="1" stroke="#64748b" strokeWidth="2" strokeLinecap="round"/>
+    <line x1="4" y1="7" x2="18" y2="7" stroke="#64748b" strokeWidth="2" strokeLinecap="round"/>
+    <line x1="0" y1="13" x2="18" y2="13" stroke="#64748b" strokeWidth="2" strokeLinecap="round"/>
+  </svg>
+);
+
+// ── helpers ────────────────────────────────────────────────────────────────
+const strokeDash = (pct, r = 28) => {
+  const c = 2 * Math.PI * r;
+  return { strokeDasharray: c, strokeDashoffset: c - (pct / 100) * c };
+};
+
+const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+
+// ── StatusBar ──────────────────────────────────────────────────────────────
+const StatusBar = ({ light }) => (
+  <div style={{
+    display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+    padding: '12px 28px 0', fontSize: 11, fontWeight: 700,
+    color: light ? '#1e293b' : '#1e293b', position: 'relative', zIndex: 10
+  }}>
+    <span>9:40 PM</span>
+    {/* Dynamic island */}
+    <div style={{
+      position: 'absolute', left: '50%', top: 0, transform: 'translateX(-50%)',
+      width: 88, height: 26, background: '#000', borderRadius: 99,
+      display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6
+    }}>
+      <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#1a1a1a' }}/>
+      <div style={{ width: 28, height: 4, borderRadius: 99, background: '#1a1a1a' }}/>
+    </div>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+      <svg width="16" height="12" viewBox="0 0 24 18">
+        <path d="M1 6C5 2 19 2 23 6" stroke="#1e293b" strokeWidth="2.2" fill="none" strokeLinecap="round"/>
+        <path d="M4 10C7 7 17 7 20 10" stroke="#1e293b" strokeWidth="2.2" fill="none" strokeLinecap="round"/>
+        <path d="M8 14C10 12 14 12 16 14" stroke="#1e293b" strokeWidth="2.2" fill="none" strokeLinecap="round"/>
+        <circle cx="12" cy="17" r="1.5" fill="#1e293b"/>
+      </svg>
+      <svg width="22" height="12" viewBox="0 0 28 14">
+        <rect x="0" y="1" width="24" height="12" rx="3" stroke="#1e293b" strokeWidth="1.5" fill="none"/>
+        <rect x="24" y="4" width="3" height="6" rx="1" fill="#1e293b"/>
+        <rect x="2" y="3" width="16" height="8" rx="1.5" fill="#1e293b"/>
+      </svg>
+    </div>
+  </div>
+);
+
+// ══════════════════════════════════════════════════════════════════════════
+// SCREEN 1 – ONBOARDING
+// ══════════════════════════════════════════════════════════════════════════
+function Screen1({ onNext }) {
+  return (
+    <div style={{
+      width: 375, height: 812, borderRadius: 50, overflow: 'hidden',
+      position: 'relative', background: '#fff',
+      boxShadow: '0 32px 80px rgba(180,140,220,0.35)',
+      border: '10px solid #1a1a2e', flexShrink: 0, display: 'flex', flexDirection: 'column',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif'
+    }}>
+      {/* layered gradient background */}
+      <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
+        <div style={{
+          position: 'absolute', top: -80, right: -40, width: 340, height: 340,
+          borderRadius: '50%', background: 'radial-gradient(circle, rgba(216,180,255,0.55) 0%, rgba(255,255,255,0) 70%)'
+        }}/>
+        <div style={{
+          position: 'absolute', top: 60, left: -60, width: 260, height: 260,
+          borderRadius: '50%', background: 'radial-gradient(circle, rgba(245,200,255,0.4) 0%, rgba(255,255,255,0) 70%)'
+        }}/>
+        <div style={{
+          position: 'absolute', bottom: 80, right: -40, width: 280, height: 280,
+          borderRadius: '50%', background: 'radial-gradient(circle, rgba(200,220,255,0.4) 0%, rgba(255,255,255,0) 70%)'
+        }}/>
+        <div style={{
+          position: 'absolute', bottom: -60, left: 60, width: 300, height: 300,
+          borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,200,230,0.35) 0%, rgba(255,255,255,0) 70%)'
+        }}/>
+      </div>
+
+      <StatusBar light />
+
+      {/* Header */}
+      <div style={{
+        position: 'relative', zIndex: 5, display: 'flex', alignItems: 'center',
+        justifyContent: 'space-between', padding: '12px 28px 0'
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          {/* Orally logo icon */}
+          <div style={{ width: 36, height: 36, position: 'relative' }}>
+            <svg width="36" height="36" viewBox="0 0 36 36">
+              {/* tooth shape */}
+              <path d="M18 4c-3.5 0-6 2.5-6 5.5 0 1.5.5 2.8.3 4.2-.4 2.8-3.3 4-3.3 7.3 0 4.5 3.5 7 9 7s9-2.5 9-7c0-3.3-2.9-4.5-3.3-7.3-.2-1.4.3-2.7.3-4.2C24 6.5 21.5 4 18 4z" fill="url(#t1)"/>
+              {/* magnifier circle */}
+              <circle cx="25" cy="23" r="7" stroke="#9333EA" strokeWidth="2" fill="rgba(255,255,255,0.7)"/>
+              <line x1="30" y1="28.5" x2="33.5" y2="32" stroke="#9333EA" strokeWidth="2.2" strokeLinecap="round"/>
+              <defs>
+                <linearGradient id="t1" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#d8a8ff"/>
+                  <stop offset="100%" stopColor="#a78bfa"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span style={{ fontSize: 20, fontWeight: 800, color: '#1a1a2e', letterSpacing: '-0.5px' }}>Orally</span>
+        </div>
+        <button onClick={onNext} style={{ background: 'none', border: 'none', fontSize: 15, color: '#94a3b8', fontWeight: 600, cursor: 'pointer' }}>Skip</button>
+      </div>
+
+      {/* Headline + dots */}
+      <div style={{ position: 'relative', zIndex: 5, padding: '20px 28px 0' }}>
+        <h1 style={{ fontSize: 34, fontWeight: 800, lineHeight: 1.1, color: '#0f172a', margin: 0, letterSpacing: '-1px' }}>
+          Advanced Care<br/>Starts Here
+        </h1>
+        <p style={{ fontSize: 13, color: '#94a3b8', fontWeight: 500, margin: '10px 0 0', lineHeight: 1.5, maxWidth: 210 }}>
+          Precision technology designed<br/>for better oral health
+        </p>
+        {/* progress dots */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 16 }}>
+          <div style={{ width: 28, height: 8, borderRadius: 99, background: '#1a1a2e' }}/>
+          <div style={{ width: 22, height: 8, borderRadius: 99, background: 'linear-gradient(90deg,#f472b6,#a78bfa)' }}/>
+          <div style={{ width: 22, height: 8, borderRadius: 99, background: '#e2e8f0' }}/>
+        </div>
+      </div>
+
+      {/* Doctor photo frame */}
+      <div style={{
+        position: 'relative', zIndex: 5, flex: 1, margin: '18px 20px 0',
+        borderRadius: 36, overflow: 'hidden',
+        background: 'linear-gradient(160deg, rgba(240,220,255,0.6) 0%, rgba(220,230,255,0.4) 100%)',
+        border: '1px solid rgba(255,255,255,0.8)',
+        backdropFilter: 'blur(8px)',
+        display: 'flex', alignItems: 'flex-end', justifyContent: 'center'
+      }}>
+        {/* soft glow inside */}
+        <div style={{
+          position: 'absolute', inset: 0,
+          background: 'linear-gradient(to bottom, rgba(255,255,255,0.1) 0%, rgba(220,200,255,0.25) 100%)'
+        }}/>
+        {/* Realistic dentist SVG portrait */}
+        <svg width="100%" height="100%" viewBox="0 0 295 340" style={{ position: 'absolute', inset: 0 }}>
+          {/* bg glow */}
+          <ellipse cx="148" cy="200" rx="140" ry="160" fill="rgba(230,210,255,0.3)"/>
+
+          {/* Lab coat body */}
+          <path d="M60 340 L235 340 L230 240 C215 200 185 185 148 185 C111 185 81 200 66 240 Z" fill="#f8fafc"/>
+          <path d="M60 340 L148 220 L235 340" fill="#e8edf2" opacity="0.5"/>
+          {/* lapels */}
+          <path d="M148 185 L130 220 L148 250" fill="#e8edf2"/>
+          <path d="M148 185 L166 220 L148 250" fill="#e8edf2"/>
+          {/* collar */}
+          <rect x="136" y="183" width="24" height="20" rx="4" fill="#f1f5f9"/>
+
+          {/* Neck */}
+          <rect x="138" y="160" width="20" height="28" rx="10" fill="#fde8d8"/>
+
+          {/* Head */}
+          <ellipse cx="148" cy="128" rx="45" ry="52" fill="#fde8d8"/>
+
+          {/* Hair – long brunette */}
+          <path d="M103 110 C103 70, 148 48, 193 110 C196 120, 195 135, 193 148 C196 160, 194 180, 192 200 C190 215, 188 230, 186 250 C184 270, 182 290, 180 310" fill="none" stroke="#92400e" strokeWidth="28" strokeLinecap="round"/>
+          <path d="M103 110 C100 90, 102 70, 148 50 C120 52, 106 70, 103 110Z" fill="#92400e"/>
+          <path d="M193 110 C196 90, 194 70, 148 50 C176 52, 190 70, 193 110Z" fill="#92400e"/>
+          {/* top head hair fill */}
+          <ellipse cx="148" cy="82" rx="45" ry="38" fill="#92400e"/>
+
+          {/* Ears */}
+          <ellipse cx="103" cy="128" rx="7" ry="9" fill="#fde8d8"/>
+          <ellipse cx="193" cy="128" rx="7" ry="9" fill="#fde8d8"/>
+
+          {/* Eyes */}
+          <ellipse cx="133" cy="122" rx="5" ry="6" fill="#fff"/>
+          <circle cx="133" cy="123" r="3.5" fill="#3b1a0a"/>
+          <circle cx="134.5" cy="121.5" r="1.2" fill="#fff"/>
+          <ellipse cx="163" cy="122" rx="5" ry="6" fill="#fff"/>
+          <circle cx="163" cy="123" r="3.5" fill="#3b1a0a"/>
+          <circle cx="164.5" cy="121.5" r="1.2" fill="#fff"/>
+
+          {/* Eyebrows */}
+          <path d="M127 115 Q133 112 139 115" stroke="#7c2d12" strokeWidth="2" fill="none" strokeLinecap="round"/>
+          <path d="M157 115 Q163 112 169 115" stroke="#7c2d12" strokeWidth="2" fill="none" strokeLinecap="round"/>
+
+          {/* Nose */}
+          <path d="M145 132 Q148 140 151 132" stroke="#e8b4a0" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
+
+          {/* Smile */}
+          <path d="M136 145 Q148 157 160 145" stroke="#e06060" strokeWidth="2" fill="none" strokeLinecap="round"/>
+          {/* Teeth */}
+          <path d="M138 145 Q148 152 158 145" fill="#fff" opacity="0.9"/>
+
+          {/* Cheeks */}
+          <circle cx="120" cy="140" r="10" fill="#f87171" fillOpacity="0.2"/>
+          <circle cx="176" cy="140" r="10" fill="#f87171" fillOpacity="0.2"/>
+
+          {/* Gloved hand + dental jaw model */}
+          <ellipse cx="148" cy="290" rx="35" ry="22" fill="#dde8f0"/>
+          {/* Upper jaw */}
+          <path d="M120 278 Q148 262 176 278 Q180 285 148 288 Q116 285 120 278Z" fill="#fda4af" opacity="0.9"/>
+          {/* Lower jaw */}
+          <path d="M120 300 Q148 316 176 300 Q180 293 148 290 Q116 293 120 300Z" fill="#fda4af" opacity="0.9"/>
+          {/* Teeth rows */}
+          {[0,1,2,3,4,5].map(i => (
+            <rect key={i} x={125+i*9} y={272} width={7} height={10} rx={2} fill="#fff" opacity="0.9"/>
+          ))}
+          {[0,1,2,3,4,5].map(i => (
+            <rect key={i} x={125+i*9} y={294} width={7} height={10} rx={2} fill="#fff" opacity="0.9"/>
+          ))}
+        </svg>
+      </div>
+
+      {/* Bottom nav */}
+      <div style={{
+        position: 'relative', zIndex: 5, display: 'flex', alignItems: 'center',
+        gap: 12, padding: '16px 28px 24px'
+      }}>
+        {/* prev */}
+        <button style={{
+          width: 50, height: 50, borderRadius: '50%',
+          background: 'rgba(255,255,255,0.7)', border: '1px solid rgba(255,255,255,0.8)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          cursor: 'pointer', color: '#64748b', flexShrink: 0,
+          boxShadow: '0 2px 8px rgba(0,0,0,0.06)'
+        }}>
+          <ChevronLeft/>
+        </button>
+
+        {/* next wide pill */}
+        <button onClick={onNext} style={{
+          flex: 1, height: 50, borderRadius: 99,
+          background: '#fff', border: 'none', cursor: 'pointer',
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+          padding: '0 8px 0 22px',
+          boxShadow: '0 4px 16px rgba(0,0,0,0.08)',
+          fontFamily: 'inherit'
+        }}>
+          <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.12em', color: '#1a1a2e', textTransform: 'uppercase' }}>Next</span>
+          <div style={{
+            width: 36, height: 36, borderRadius: '50%',
+            background: 'linear-gradient(135deg,#f472b6,#a78bfa,#818cf8)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center'
+          }}>
+            <ChevronRight/>
+          </div>
+        </button>
+      </div>
+
+      {/* home indicator */}
+      <div style={{ display: 'flex', justifyContent: 'center', paddingBottom: 8, position: 'relative', zIndex: 5 }}>
+        <div style={{ width: 120, height: 4, borderRadius: 99, background: '#1a1a2e', opacity: 0.15 }}/>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// SCREEN 2 – SMART BRUSH CARE
+// ══════════════════════════════════════════════════════════════════════════
+function Screen2({ onNext, onPrev, brushMode, setBrushMode, brushCycles, brushWorn }) {
+  return (
+    <div style={{
+      width: 375, height: 812, borderRadius: 50, overflow: 'hidden',
+      position: 'relative', background: 'linear-gradient(145deg,#e8e0f8 0%,#ede8f8 40%,#e0d8f5 100%)',
+      boxShadow: '0 32px 80px rgba(140,100,200,0.4)',
+      border: '10px solid #1a1a2e', flexShrink: 0, display: 'flex', flexDirection: 'column',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif'
+    }}>
+      {/* soft blobs */}
+      <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
+        <div style={{ position:'absolute',top:-80,right:-50,width:350,height:350,borderRadius:'50%',background:'radial-gradient(circle,rgba(200,170,255,0.5),transparent 70%)' }}/>
+        <div style={{ position:'absolute',bottom:100,left:-60,width:300,height:300,borderRadius:'50%',background:'radial-gradient(circle,rgba(255,200,240,0.35),transparent 70%)' }}/>
+      </div>
+
+      <StatusBar light />
+
+      {/* Header */}
+      <div style={{ position:'relative',zIndex:5,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'10px 24px 0' }}>
+        <div style={{ display:'flex',alignItems:'center',gap:10 }}>
+          {/* Avatar */}
+          <div style={{ width:42,height:42,borderRadius:'50%',background:'linear-gradient(135deg,#fde68a,#fb7185)',padding:2,boxShadow:'0 2px 8px rgba(0,0,0,0.12)' }}>
+            <div style={{ width:'100%',height:'100%',borderRadius:'50%',background:'#fff',display:'flex',alignItems:'center',justifyContent:'center',overflow:'hidden' }}>
+              <svg width="38" height="38" viewBox="0 0 38 38">
+                <circle cx="19" cy="15" r="9" fill="#fcd34d"/>
+                <path d="M8 36 Q19 24 30 36Z" fill="#fb7185"/>
+                <circle cx="16" cy="14" r="2" fill="#1e293b"/>
+                <circle cx="22" cy="14" r="2" fill="#1e293b"/>
+                <path d="M16 18 Q19 21 22 18" stroke="#92400e" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
+                <path d="M10 10 Q19 4 28 10" fill="#92400e"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <span style={{ fontSize:17,fontWeight:800,color:'#1e293b' }}>Hi, John</span>
+          </div>
+        </div>
+        {/* menu */}
+        <button style={{ width:38,height:38,borderRadius:'50%',background:'rgba(255,255,255,0.6)',border:'1px solid rgba(255,255,255,0.8)',display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer' }}>
+          <MenuLines/>
+        </button>
+      </div>
+
+      {/* Main glass card */}
+      <div style={{
+        position:'relative',zIndex:5,flex:1,margin:'14px 18px 88px',
+        borderRadius:40,background:'rgba(255,255,255,0.35)',
+        border:'1px solid rgba(255,255,255,0.7)',
+        backdropFilter:'blur(12px)',
+        boxShadow:'0 8px 32px rgba(140,100,220,0.15)',
+        display:'flex',flexDirection:'column',overflow:'hidden',padding:'24px 20px 20px'
+      }}>
+        {/* diagonal gloss */}
+        <div style={{ position:'absolute',inset:0,background:'linear-gradient(135deg,rgba(255,255,255,0.25) 0%,transparent 60%)',pointerEvents:'none',zIndex:1 }}/>
+
+        {/* Title */}
+        <div style={{ position:'relative',zIndex:2 }}>
+          <h2 style={{ margin:0,fontSize:30,fontWeight:800,fontStyle:'italic',lineHeight:1.1,color:'#1e293b',letterSpacing:'-0.5px' }}>
+            Smart<br/>Brush Care
+          </h2>
+        </div>
+
+        {/* Brush area */}
+        <div style={{ flex:1,position:'relative',display:'flex',alignItems:'center',justifyContent:'center',zIndex:2,marginTop:8 }}>
+
+          {/* Electric toothbrush SVG */}
+          <div style={{ position:'absolute',right:0,top:-10,bottom:0,display:'flex',alignItems:'center',justifyContent:'center',width:'55%' }}>
+            <svg width="130" height="340" viewBox="0 0 130 340">
+              {/* Head */}
+              <rect x="48" y="2" width="34" height="54" rx="16" fill="url(#headGrad)"/>
+              {/* purple gem on head */}
+              <circle cx="65" cy="20" r="9" fill="url(#gemGrad)"/>
+              <circle cx="65" cy="20" r="5" fill="rgba(255,255,255,0.5)"/>
+              {/* bristles */}
+              {[-10,-4,2,8,14].map(x => (
+                <React.Fragment key={x}>
+                  <line x1={65+x} y1="2" x2={65+x} y2="-8" stroke="#fff" strokeWidth="3" strokeLinecap="round"/>
+                </React.Fragment>
+              ))}
+              {/* neck */}
+              <rect x="62" y="56" width="6" height="44" fill="#dde5f0"/>
+              {/* accent ring */}
+              <rect x="58" y="98" width="14" height="6" rx="3" fill="#f472b6"/>
+              {/* handle */}
+              <path d="M50 104 C48 120, 44 160, 44 230 C44 290, 50 340, 65 340 C80 340, 86 290, 86 230 C86 160, 82 120, 80 104 Z" fill="url(#handleGrad)"/>
+              {/* power ring */}
+              <circle cx="65" cy="196" r="14" fill="rgba(255,255,255,0.25)" stroke="rgba(255,255,255,0.5)" strokeWidth="1.5"/>
+              <circle cx="65" cy="196" r="9" fill="rgba(255,255,255,0.6)"/>
+              <circle cx="65" cy="196" r="5" fill={brushMode==='Protect'?'#ec4899':brushMode==='Sense'?'#60a5fa':'#d946ef'}/>
+              {/* aura */}
+              <circle cx="65" cy="196" r="18" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2">
+                <animate attributeName="r" values="18;22;18" dur="2s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.5;0;0.5" dur="2s" repeatCount="indefinite"/>
+              </circle>
+              {/* brand stripe */}
+              <rect x="62" y="255" width="6" height="30" rx="3" fill="rgba(255,255,255,0.25)"/>
+              <defs>
+                <linearGradient id="headGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#e879f9"/>
+                  <stop offset="100%" stopColor="#c084fc"/>
+                </linearGradient>
+                <linearGradient id="gemGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#a78bfa"/>
+                  <stop offset="100%" stopColor="#818cf8"/>
+                </linearGradient>
+                <linearGradient id="handleGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#fb7185"/>
+                  <stop offset="40%" stopColor="#f472b6"/>
+                  <stop offset="100%" stopColor="#e879f9"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          {/* Mode labels – left side with dashed connector lines */}
+          <div style={{ position:'absolute',left:0,top:0,bottom:0,width:'55%',display:'flex',flexDirection:'column',justifyContent:'space-evenly' }}>
+            {[
+              { label:'Clean', icon:<Sparkles size={15}/>, color:'#9333ea', mode:'Clean' },
+              { label:'Protect', icon:<Shield size={15}/>, color:'#ec4899', mode:'Protect' },
+              { label:'Sense', icon:<Brain size={15}/>, color:'#3b82f6', mode:'Sense' }
+            ].map(({ label, icon, color, mode }) => (
+              <div key={mode} style={{ display:'flex',alignItems:'center',gap:0 }}>
+                <button
+                  onClick={() => setBrushMode(mode)}
+                  style={{
+                    display:'flex',alignItems:'center',gap:8,
+                    padding:'8px 14px',borderRadius:99,
+                    background: brushMode===mode ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.5)',
+                    border:'1px solid rgba(255,255,255,0.8)',
+                    boxShadow: brushMode===mode ? '0 4px 14px rgba(0,0,0,0.1)' : 'none',
+                    cursor:'pointer',fontFamily:'inherit',fontSize:13,fontWeight:700,color:'#1e293b',
+                    transform: brushMode===mode ? 'scale(1.05)' : 'scale(1)',
+                    transition:'all 0.2s'
+                  }}
+                >
+                  <span style={{ color }}>{icon}</span>
+                  {label}
+                </button>
+                {/* dashed line connector */}
+                <svg width="36" height="2" style={{ flexShrink:0 }}>
+                  <line x1="0" y1="1" x2="36" y2="1" stroke="#c4b5d8" strokeWidth="1.2" strokeDasharray="3 3"/>
+                </svg>
+                <div style={{ width:5,height:5,borderRadius:'50%',background:color,flexShrink:0 }}/>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Stats row */}
+        <div style={{ position:'relative',zIndex:2,display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,marginTop:12 }}>
+          {[
+            { label:'Your Cycles', value:brushCycles, icon:<RotateCcw size={13}/>, accent:'#9333ea' },
+            { label:'Worn Brush', value:`${brushWorn}%`, icon:<span style={{fontSize:12,fontWeight:900,color:'#ec4899'}}>!</span>, accent:'#ec4899' }
+          ].map(({ label, value, icon, accent }) => (
+            <div key={label} style={{
+              background:'rgba(255,255,255,0.7)',border:'1px solid rgba(255,255,255,0.85)',
+              borderRadius:28,padding:'14px 16px',
+              boxShadow:'0 2px 8px rgba(0,0,0,0.06)',display:'flex',flexDirection:'column',gap:8
+            }}>
+              <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between' }}>
+                <div style={{ width:26,height:26,borderRadius:'50%',background:`${accent}18`,display:'flex',alignItems:'center',justifyContent:'center',color:accent }}>
+                  {icon}
+                </div>
+                <ArrowUpRight/>
+              </div>
+              <div>
+                <div style={{ fontSize:10,fontWeight:700,color:'#94a3b8',textTransform:'uppercase',letterSpacing:'0.05em' }}>{label}</div>
+                <div style={{ fontSize:26,fontWeight:900,color:'#0f172a',marginTop:2 }}>{value}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Bottom tab bar */}
+      <div style={{
+        position:'absolute',bottom:20,left:'50%',transform:'translateX(-50%)',
+        width:300,height:64,borderRadius:99,
+        background:'rgba(255,255,255,0.5)',border:'1px solid rgba(255,255,255,0.75)',
+        backdropFilter:'blur(12px)',boxShadow:'0 8px 24px rgba(140,80,200,0.15)',
+        display:'flex',alignItems:'center',justifyContent:'space-between',padding:'0 10px',
+        zIndex:10
+      }}>
+        {/* Active Home */}
+        <div style={{ position:'relative',width:48,height:48 }}>
+          <div style={{ position:'absolute',inset:0,borderRadius:'50%',background:'linear-gradient(135deg,#f472b6,#a78bfa)',opacity:0.8,filter:'blur(4px)' }}/>
+          <div style={{ position:'absolute',inset:2,borderRadius:'50%',background:'rgba(255,255,255,0.9)',display:'flex',alignItems:'center',justifyContent:'center',color:'#7c3aed' }}>
+            <Home size={20}/>
+          </div>
+        </div>
+        {[
+          { icon:<Sparkles size={18}/>, action:onNext },
+          { icon:<Moon size={18}/> },
+          { icon:<Heart size={18}/> },
+          { icon:<Settings size={18}/> }
+        ].map(({ icon, action }, i) => (
+          <button key={i} onClick={action} style={{ background:'none',border:'none',cursor:'pointer',color:'#64748b',padding:10,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center' }}>
+            {icon}
+          </button>
+        ))}
+      </div>
+
+      {/* home indicator */}
+      <div style={{ position:'absolute',bottom:6,left:'50%',transform:'translateX(-50%)',zIndex:11 }}>
+        <div style={{ width:120,height:4,borderRadius:99,background:'#1a1a2e',opacity:0.15 }}/>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// SCREEN 3 – CLEAN PROGRESS
+// ══════════════════════════════════════════════════════════════════════════
+function Screen3({ onPrev, timer, running, setRunning }) {
+  // Metrics for the highlighted tooth (upper right molar 1 → 15-25% risk)
+  const coverage = 85, pressure = 90, scrubbing = 75;
+
+  return (
+    <div style={{
+      width: 375, height: 812, borderRadius: 50, overflow: 'hidden',
+      position: 'relative', background: 'linear-gradient(160deg,#f5e8f0 0%,#f0d8e8 30%,#e8c8d8 60%,#e0c0d0 100%)',
+      boxShadow: '0 32px 80px rgba(200,100,140,0.35)',
+      border: '10px solid #1a1a2e', flexShrink: 0, display: 'flex', flexDirection: 'column',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif'
+    }}>
+      {/* soft blobs */}
+      <div style={{ position:'absolute',inset:0,zIndex:0 }}>
+        <div style={{ position:'absolute',top:-60,left:-40,width:300,height:300,borderRadius:'50%',background:'radial-gradient(circle,rgba(220,170,200,0.5),transparent 70%)' }}/>
+        <div style={{ position:'absolute',top:80,right:-50,width:280,height:280,borderRadius:'50%',background:'radial-gradient(circle,rgba(200,150,180,0.4),transparent 70%)' }}/>
+      </div>
+
+      <StatusBar light />
+
+      {/* Header */}
+      <div style={{ position:'relative',zIndex:5,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'10px 24px 0' }}>
+        <button onClick={onPrev} style={{ width:36,height:36,borderRadius:'50%',background:'rgba(255,255,255,0.55)',border:'1px solid rgba(255,255,255,0.75)',display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer',color:'#475569' }}>
+          <ChevronLeft/>
+        </button>
+        <span style={{ fontSize:16,fontWeight:800,color:'#1e293b' }}>Clean Progress</span>
+        <div style={{ width:36 }}/>
+      </div>
+
+      {/* 3D Dental jaw – the hero image */}
+      <div style={{ position:'relative',zIndex:3,flex:1,margin:'10px 0 0',overflow:'hidden' }}>
+        <svg width="375" height="100%" viewBox="0 0 375 380" style={{ position:'absolute',inset:0,width:'100%',height:'100%' }} preserveAspectRatio="xMidYMid slice">
+          {/* ── UPPER JAW ── */}
+          {/* Gum tissue – upper */}
+          <ellipse cx="188" cy="138" rx="168" ry="110" fill="#e07090" opacity="0.85"/>
+          <ellipse cx="188" cy="148" rx="155" ry="95" fill="#d06080"/>
+          {/* Upper palate inner */}
+          <ellipse cx="188" cy="125" rx="130" ry="68" fill="#c05070" opacity="0.6"/>
+
+          {/* Upper teeth row */}
+          {[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(i => {
+            const t = i / 15;
+            const angle = Math.PI + t * Math.PI;
+            const rx = 148, ry = 80;
+            const cx = 188 + rx * Math.cos(angle);
+            const cy = 158 + ry * Math.sin(angle) * 0.55;
+            const w = i<2||i>13 ? 16 : i<4||i>11 ? 18 : 20;
+            const h = i<2||i>13 ? 28 : i<4||i>11 ? 32 : 36;
+            const isHighlighted = i === 13;
+            return (
+              <g key={i}>
+                {/* shadow */}
+                <ellipse cx={cx} cy={cy+h/2+2} rx={w/2} ry={4} fill="rgba(0,0,0,0.12)"/>
+                {/* tooth body */}
+                <rect x={cx-w/2} y={cy-h/2} width={w} height={h} rx={w/2} fill={isHighlighted?"#ffe0e0":"#f8f0ee"} stroke={isHighlighted?"#f472b6":"rgba(255,255,255,0.5)"} strokeWidth={isHighlighted?2:0.5}/>
+                {/* enamel shine */}
+                <rect x={cx-w/2+3} y={cy-h/2+4} width={w/2-2} height={h*0.4} rx={3} fill="rgba(255,255,255,0.7)"/>
+              </g>
+            );
+          })}
+
+          {/* ── LOWER JAW ── */}
+          {/* Lower gum */}
+          <ellipse cx="188" cy="280" rx="165" ry="105" fill="#d56878" opacity="0.85"/>
+          <ellipse cx="188" cy="270" rx="152" ry="90" fill="#c55868"/>
+          <ellipse cx="188" cy="282" rx="128" ry="64" fill="#b54858" opacity="0.6"/>
+
+          {/* Lower teeth row */}
+          {[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(i => {
+            const t = i / 15;
+            const angle = t * Math.PI;
+            const rx = 144, ry = 72;
+            const cx = 188 + rx * Math.cos(angle);
+            const cy = 258 - ry * Math.sin(angle) * 0.55;
+            const w = i<2||i>13 ? 14 : i<4||i>11 ? 16 : 18;
+            const h = i<2||i>13 ? 24 : i<4||i>11 ? 28 : 30;
+            return (
+              <g key={i}>
+                <ellipse cx={cx} cy={cy-h/2-2} rx={w/2} ry={3} fill="rgba(0,0,0,0.1)"/>
+                <rect x={cx-w/2} y={cy-h/2} width={w} height={h} rx={w/2} fill="#f5eeec" stroke="rgba(255,255,255,0.5)" strokeWidth="0.5"/>
+                <rect x={cx-w/2+2} y={cy-h/2+3} width={w/2-2} height={h*0.4} rx={2.5} fill="rgba(255,255,255,0.65)"/>
+              </g>
+            );
+          })}
+
+          {/* Hands holding lower jaw */}
+          <ellipse cx="90" cy="310" rx="45" ry="22" fill="#fde0d0" opacity="0.9"/>
+          <ellipse cx="286" cy="310" rx="45" ry="22" fill="#fde0d0" opacity="0.9"/>
+          {/* fingers */}
+          {[-24,-12,0,12,24].map((dx,ii) => (
+            <ellipse key={ii} cx={90+dx} cy={316} rx={7} ry={10} fill="#fcd0c0" stroke="rgba(255,255,255,0.3)" strokeWidth="0.5"/>
+          ))}
+          {[-24,-12,0,12,24].map((dx,ii) => (
+            <ellipse key={ii} cx={286+dx} cy={316} rx={7} ry={10} fill="#fcd0c0" stroke="rgba(255,255,255,0.3)" strokeWidth="0.5"/>
+          ))}
+
+          {/* ── Callout for highlighted tooth ── */}
+          {/* pulsing dot on tooth 13 (upper right molar area) */}
+          <circle cx={298} cy={156} r={10} fill="#f472b6" opacity="0.3">
+            <animate attributeName="r" values="10;14;10" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.3;0;0.3" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx={298} cy={156} r={6} fill="#ec4899" opacity="0.8"/>
+          <circle cx={298} cy={156} r={3} fill="#fff"/>
+
+          {/* connector line to "Early Risk" label */}
+          <line x1={292} y1={162} x2={230} y2={230} stroke="rgba(255,255,255,0.7)" strokeWidth="1.5"/>
+          <line x1={230} y1={230} x2={185} y2={230} stroke="rgba(255,255,255,0.7)" strokeWidth="1.5"/>
+        </svg>
+
+        {/* "Early Risk" label */}
+        <div style={{
+          position:'absolute',bottom:'18%',left:16,zIndex:4,
+          display:'flex',alignItems:'center',gap:8
+        }}>
+          <div style={{
+            background:'rgba(255,255,255,0.85)',borderRadius:99,
+            padding:'5px 14px',fontSize:13,fontWeight:800,color:'#1e293b',
+            boxShadow:'0 2px 8px rgba(0,0,0,0.1)',
+            backdropFilter:'blur(4px)'
+          }}>Early Risk</div>
+        </div>
+
+        {/* risk percentage pill */}
+        <div style={{
+          position:'absolute',bottom:'18%',right:16,zIndex:4,
+          background:'rgba(255,255,255,0.9)',borderRadius:99,
+          padding:'5px 14px',fontSize:13,fontWeight:800,color:'#1e293b',
+          boxShadow:'0 2px 12px rgba(0,0,0,0.12)',
+          backdropFilter:'blur(4px)'
+        }}>15–25%</div>
+      </div>
+
+      {/* Bottom metrics card */}
+      <div style={{
+        position:'relative',zIndex:5,
+        margin:'0 16px 24px',borderRadius:36,
+        background:'rgba(255,255,255,0.75)',
+        border:'1px solid rgba(255,255,255,0.9)',
+        backdropFilter:'blur(16px)',
+        boxShadow:'0 8px 32px rgba(180,80,120,0.12)',
+        padding:'18px 20px 16px',display:'flex',flexDirection:'column',gap:14
+      }}>
+        {/* Three gauges */}
+        <div style={{ display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:4,textAlign:'center' }}>
+          {[
+            { label:'Coverage', pct:coverage, grad:['#93c5fd','#3b82f6'] },
+            { label:'Pressure', pct:pressure, grad:['#c4b5fd','#7c3aed'] },
+            { label:'Scrubbing', pct:scrubbing, grad:['#f9a8d4','#ec4899'] }
+          ].map(({ label, pct, grad }) => (
+            <div key={label} style={{ display:'flex',flexDirection:'column',alignItems:'center',gap:6 }}>
+              <div style={{ position:'relative',width:64,height:64 }}>
+                <svg width="64" height="64" viewBox="0 0 64 64" style={{ transform:'rotate(-90deg)' }}>
+                  <circle cx="32" cy="32" r="26" stroke="rgba(200,200,220,0.3)" strokeWidth="5" fill="rgba(255,255,255,0.6)"/>
+                  <circle cx="32" cy="32" r="26"
+                    stroke={`url(#g${label})`} strokeWidth="5" fill="none"
+                    strokeLinecap="round"
+                    style={strokeDash(pct, 26)}
+                  />
+                  <defs>
+                    <linearGradient id={`g${label}`} x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor={grad[0]}/>
+                      <stop offset="100%" stopColor={grad[1]}/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div style={{ position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center' }}>
+                  <span style={{ fontSize:13,fontWeight:900,color:'#1e293b' }}>{pct}%</span>
+                </div>
+              </div>
+              <span style={{ fontSize:10,fontWeight:700,color:'#64748b' }}>{label}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Timer capsule */}
+        <button
+          onClick={() => setRunning(r => !r)}
+          style={{
+            width:'100%',height:52,borderRadius:26,
+            background:'#fff',border:'1px solid rgba(200,200,220,0.4)',
+            display:'flex',alignItems:'center',justifyContent:'center',
+            boxShadow:'inset 0 2px 8px rgba(0,0,0,0.05)',cursor:'pointer',
+            fontFamily:'inherit'
+          }}
+        >
+          <span style={{ fontSize:22,fontWeight:900,color:'#0f172a',fontVariantNumeric:'tabular-nums',letterSpacing:'0.05em' }}>
+            {fmt(timer)}
+          </span>
+        </button>
+      </div>
+
+      {/* home indicator */}
+      <div style={{ display:'flex',justifyContent:'center',paddingBottom:8,position:'relative',zIndex:5 }}>
+        <div style={{ width:120,height:4,borderRadius:99,background:'#1a1a2e',opacity:0.15 }}/>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// APP SHELL
+// ══════════════════════════════════════════════════════════════════════════
+export default function App() {
+  const [screen, setScreen] = useState(1);
+  const [brushMode, setBrushMode] = useState('Clean');
+  const [brushCycles] = useState(136);
+  const [brushWorn] = useState(60);
+  const [timer, setTimer] = useState(25);
+  const [running, setRunning] = useState(false);
+
+  useEffect(() => {
+    if (!running) return;
+    const id = setInterval(() => setTimer(t => (t <= 0 ? 120 : t - 1)), 1000);
+    return () => clearInterval(id);
+  }, [running]);
+
+  return (
+    <div style={{
+      minHeight: '100vh',
+      background: 'linear-gradient(135deg,#f0e6f8 0%,#ead4f0 40%,#f0d8e8 70%,#f8e0e8 100%)',
+      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+      padding: '20px 0', fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif'
+    }}>
+      {/* Screen selector tabs */}
+      <div style={{
+        display:'flex',gap:8,marginBottom:32,
+        background:'rgba(255,255,255,0.6)',backdropFilter:'blur(12px)',
+        borderRadius:99,padding:6,border:'1px solid rgba(255,255,255,0.8)',
+        boxShadow:'0 4px 16px rgba(160,100,180,0.2)'
+      }}>
+        {[1,2,3].map(n => (
+          <button key={n} onClick={() => setScreen(n)} style={{
+            padding:'8px 20px',borderRadius:99,border:'none',cursor:'pointer',
+            fontFamily:'inherit',fontSize:12,fontWeight:700,
+            background: screen===n ? 'linear-gradient(135deg,#a78bfa,#ec4899)' : 'transparent',
+            color: screen===n ? '#fff' : '#64748b',
+            transition:'all 0.2s'
+          }}>
+            Screen {n}
+          </button>
+        ))}
+      </div>
+
+      {/* Phone frames row */}
+      <div style={{ display:'flex',gap:28,alignItems:'flex-start',flexWrap:'wrap',justifyContent:'center' }}>
+        <div style={{ opacity: screen===1?1:0.55, transform: screen===1?'scale(1.02)':'scale(0.97)', transition:'all 0.4s', filter: screen===1?'none':'blur(1px)' }}>
+          <Screen1 onNext={() => setScreen(2)}/>
+          <div style={{ textAlign:'center',marginTop:10,fontSize:11,fontWeight:700,color:'#9ca3af',letterSpacing:'0.1em',textTransform:'uppercase' }}>1. Onboarding Flow</div>
+        </div>
+        <div style={{ opacity: screen===2?1:0.55, transform: screen===2?'scale(1.02)':'scale(0.97)', transition:'all 0.4s', filter: screen===2?'none':'blur(1px)' }}>
+          <Screen2 onNext={() => setScreen(3)} onPrev={() => setScreen(1)} brushMode={brushMode} setBrushMode={setBrushMode} brushCycles={brushCycles} brushWorn={brushWorn}/>
+          <div style={{ textAlign:'center',marginTop:10,fontSize:11,fontWeight:700,color:'#9ca3af',letterSpacing:'0.1em',textTransform:'uppercase' }}>2. Brush Care Dashboard</div>
+        </div>
+        <div style={{ opacity: screen===3?1:0.55, transform: screen===3?'scale(1.02)':'scale(0.97)', transition:'all 0.4s', filter: screen===3?'none':'blur(1px)' }}>
+          <Screen3 onPrev={() => setScreen(2)} timer={timer} running={running} setRunning={setRunning}/>
+          <div style={{ textAlign:'center',marginTop:10,fontSize:11,fontWeight:700,color:'#9ca3af',letterSpacing:'0.1em',textTransform:'uppercase' }}>3. Diagnostic Progress</div>
+        </div>
+      </div>
+
+      <p style={{ marginTop:28,fontSize:11,color:'#94a3b8',fontWeight:500 }}>
+        Click a screen tab · Tap buttons to navigate · Tap timer to start/stop
+      </p>
+    </div>
+  );
+}
